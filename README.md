@@ -2,13 +2,11 @@
 
 A hands-on DevOps project: a Java Spring Boot application is built and deployed automatically to a **self-managed (open-source) Kubernetes cluster** using a **Jenkins CI/CD pipeline**, Maven and Docker.
 
-> Items marked **[EDIT]** are details only you know (versions, image name, IPs). Fill them in or delete the line before publishing.
-
 ---
 
 ## Overview
 
-- Set up a Kubernetes cluster from scratch: **1 control plane node + 1 worker node** (not a managed service like EKS).
+- Set up a Kubernetes cluster from scratch: **1 control plane node + 3 worker node**.
 - Built a **Jenkins pipeline (`Jenkinsfile`)** that compiles the app with **Maven**, packages it as a **Docker image** (pushed to Docker Hub) and deploys it to the cluster.
 - Defined the Kubernetes deployment in **`kubedeploy.yaml`**.
 - Result: code commit to running application on Kubernetes, with no manual build or deploy steps.
@@ -29,7 +27,7 @@ Developer ──push──▶ GitHub ──▶ Jenkins ──▶ Maven build ─
 | Build | Maven (`pom.xml`, Maven wrapper) |
 | Containerization | Docker (`Dockerfile`) |
 | CI/CD | Jenkins (`Jenkinsfile`) |
-| Orchestration | Kubernetes (self-managed, 1 control plane + 1 worker), set up with kubeadm |
+| Orchestration | Kubernetes (self-managed, 1 control plane + 3 worker), set up with kubeadm |
 | Networking | Flannel (CNI) |
 | Cloud | AWS EC2, Ubuntu (`m7i-flex.large`) |
 | Image registry | Docker Hub (`huzefa2612/k8s-project-repo:webapp`) |
@@ -49,7 +47,7 @@ Developer ──push──▶ GitHub ──▶ Jenkins ──▶ Maven build ─
 
 ## Kubernetes Cluster Setup
 
-1. Prepared two Ubuntu servers on **AWS EC2** (`m7i-flex.large`): one **control plane** node and one **worker** node.
+1. Prepared four Ubuntu servers on **AWS EC2** (`m7i-flex.large`): one **control plane** node and one **worker** node.
 2. Installed a container runtime and the Kubernetes tools (`kubeadm`, `kubelet`, `kubectl`) on both nodes.
 3. Initialized the control plane with `kubeadm init` and configured `kubectl` access.
 4. Installed the **Flannel** pod network (CNI) plugin.
@@ -78,7 +76,7 @@ The `Jenkinsfile` defines these stages: **[EDIT: match your actual stage names]*
 
 **Build locally**
 ```bash
-./mvnw clean package
+./mvn clean package
 docker build -t huzefa2612/k8s-project-repo:webapp .
 ```
 
@@ -91,16 +89,8 @@ kubectl get svc
 
 **Access the application**
 ```
-http://<worker-node-ip>:<node-port>   # [EDIT: port from kubedeploy.yaml]
+http://<worker-node-ip>:<node-port>
 ```
-
-## Screenshots
-
-Add screenshots here for a stronger README:
-- Jenkins pipeline run (all stages green)
-- `kubectl get nodes` showing both nodes `Ready`
-- `kubectl get pods` showing the app running
-- The application open in the browser
 
 ## What I Learned
 
