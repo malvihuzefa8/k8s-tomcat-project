@@ -43,7 +43,7 @@ pipeline {
                             sshTransfer(
                                 cleanRemote: false,
                                 excludes: '',
-                                execCommand: 'kubectl apply -f kubedeploy.yaml',
+                                execCommand: 'kubectl apply -f kubedeploy.yaml && kubectl rollout restart deployment/webapp-deployment',
                                 execTimeout: 120000,
                                 flatten: false,
                                 makeEmptyDirs: false,
