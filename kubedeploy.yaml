@@ -31,7 +31,7 @@ metadata:
     app: webapp-svc
 spec:
   selector:
-    app: webapp-deploy
+    app: webapp-app
 
   type: NodePort
   ports:
