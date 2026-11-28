@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp-deployment
+  labels:
+    app: webapp-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: webapp-app
+  template:
+    metadata:
+      labels:
+        app: webapp-app
+    spec:
+      containers:
+      - name: webapp-container
+        image: huzefa2612/k8s-project-repo:webapp
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp-np-service
+  labels:
+    app: webapp-svc
+spec:
+  selector:
+    app: webapp-app
+
+  type: NodePort
+  ports:
+  - nodePort: 31028
+    port: 8080
+    targetPort: 8080
